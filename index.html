@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AI Caption UMKM membantu bisnis kecil membuat caption jualan dalam hitungan detik. Praktis, cepat, tanpa ribet.">
+  <link rel="icon" href="favicon.ico" />
+  <title>AI Caption UMKM — REZA DEV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <div class="logo-badge" aria-hidden="true"><span>AI</span></div>
+        <div>
+          AI Caption UMKM
+          <div class="sub" style="font-size:12px">Buat caption jualan dalam hitungan detik</div>
+        </div>
+      </div>
+      <span class="tag">AI SOLUTION</span>
+    </header>
+
+    <!-- Main Section -->
+    <section class="hero">
+      <!-- Form -->
+      <article class="card" aria-labelledby="form-title">
+        <div class="head">
+          <h1 id="form-title">Tulis Caption untuk Produkmu</h1>
+          <p class="sub">Isi detail singkat produk, pilih gaya caption, lalu klik <b>Generate</b>.</p>
+        </div>
+        <div class="body">
+          <form id="captionForm" class="grid" autocomplete="on">
+            <div>
+              <label for="productName">Nama Produk</label>
+              <input id="productName" name="productName" type="text" placeholder="Contoh: Kaos Polos Unisex" required />
+            </div>
+            <div>
+              <label for="productDesc">Deskripsi Singkat</label>
+              <textarea id="productDesc" name="productDesc" placeholder="Contoh: Bahan katun, adem, nyaman dipakai sehari-hari, banyak pilihan warna"></textarea>
+            </div>
+
+            <div class="row">
+              <div>
+                <label for="tone">Gaya Caption</label>
+                <select id="tone" name="tone" required>
+                  <option value="promosi" selected>Promosi</option>
+                  <option value="santai">Santai</option>
+                  <option value="formal">Formal</option>
+                  <option value="humor">Humor</option>
+                </select>
+              </div>
+              <div>
+                <label for="platform">Platform</label>
+                <select id="platform" name="platform">
+                  <option value="instagram" selected>Instagram</option>
+                  <option value="tiktok">TikTok</option>
+                  <option value="facebook">Facebook</option>
+                  <option value="shopee">Shopee</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label for="language">Bahasa</label>
+                <select id="language" name="language">
+                  <option value="id" selected>Indonesia</option>
+                  <option value="en">English</option>
+                </select>
+              </div>
+              <div>
+                <label for="length">Panjang Teks</label>
+                <select id="length" name="length">
+                  <option value="pendek" selected>Pendek</option>
+                  <option value="sedang">Sedang</option>
+                  <option value="panjang">Panjang</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="actions">
+              <button class="btn btn-primary" type="submit" id="submit">⚡Generate Caption</button>
+              <button class="btn btn-secondary" type="button" id="clearBtn">Reset</button>
+              <span class="quota" id="quotaText">Sisa kuota hari ini: <b id="quotaNum"></b></span>
+            </div>
+
+            <div class="divider"></div>
+            <div class="premium">
+              <div>
+                <strong>🚀 Upgrade ke Premium</strong>
+                <div class="sub">Unlimited caption, jadwal posting, & pustaka hashtag.</div>
+              </div>
+              <button class="btn btn-secondary" type="button" id="upgradeBtn">Upgrade</button>
+            </div>
+          </form>
+        </div>
+      </article>
+
+      <!-- Hasil Caption -->
+      <aside class="card" aria-labelledby="result-title">
+        <div class="head">
+          <h2 id="result-title" style="margin:0">Hasil Caption</h2>
+          <p class="sub">Salin yang kamu suka, atau generate ulang untuk variasi lainnya.</p>
+        </div>
+        <div class="body" id="results">
+          <div class="empty" id="emptyState">Belum ada hasil. Isi form di kiri lalu klik <b>Generate Caption</b>.</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div>© <span id="year"></span> AI Caption UMKM — REZA DEV</div>
+      <div class="pill">PWA-ready • Mobile-first</div>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Tersalin ke clipboard</div>
+
+  <script>
+    // tahun otomatis
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
